@@ -1,14 +1,17 @@
-import Box from '@mui/material/Box';
-import MovieList from '../Components/Home/MovieList';
-import Navbar from '../Components/Home/Navbar';
 
-function Home() {
-  return(
+import React from 'react';
+
+import Navbar from '../Components/Home/Navbar';
+import MovieList from '../Components/Home/MovieList';
+
+function Home({ isAuth }) {
+  return (
     <>
-    <Navbar/>
-    <MovieList/>
+      <Navbar isAuth={isAuth} />
+
+      <MovieList />
     </>
-  )
-  }
+  );
+}
 
 export default Home;

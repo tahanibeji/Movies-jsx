@@ -1,7 +1,13 @@
-import { Navigate } from "react-router";
- 
-const PrivateRoute = ({ children, isAuth }) => {
-  return isAuth ? children : <Navigate to="/login" replace />;
-};
- 
-export default PrivateRoute;
+
+import React from 'react';
+import { Navigate } from 'react-router-dom';
+
+function PrivateRouter({ isAuth, children }) {
+  if (!isAuth) {
+    return <Navigate to="/login" replace />;
+  }
+
+  return children;
+}
+
+export default PrivateRouter;

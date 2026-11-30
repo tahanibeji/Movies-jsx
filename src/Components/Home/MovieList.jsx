@@ -3,7 +3,7 @@ import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 import MovieCard from './MovieCard';
-import moviesData from '../movie';
+import moviesData from '../Movie';
 
 const GOLD = '#f5c518';
 const PER_PAGE = 4;
