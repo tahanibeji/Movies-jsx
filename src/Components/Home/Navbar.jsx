@@ -1,4 +1,3 @@
-
 import * as React from 'react';
 import { Link } from 'react-router-dom';
 
@@ -7,6 +6,7 @@ import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Toolbar from '@mui/material/Toolbar';
 import Typography from '@mui/material/Typography';
+import TextField from '@mui/material/TextField'; // Import TextField
 
 const GOLD = '#f5c518';
 const GOLD_GRADIENT =
@@ -31,7 +31,7 @@ export default function Navbar({ isAuth = false }) {
     >
       <Toolbar
         sx={{
-          maxWidth: 1320,
+          maxWidth: 1200,
           width: '100%',
           mx: 'auto',
           justifyContent: 'space-between',
@@ -71,6 +71,25 @@ export default function Navbar({ isAuth = false }) {
         </Box>
 
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+          <TextField // Adjusted TextField for larger size
+            variant="outlined"
+            placeholder="Search..."
+            size="small"
+            sx={{
+              bgcolor: 'white',
+              borderRadius: '5px',
+              width: '300px', // Set a larger width
+              '& .MuiOutlinedInput-root': {
+                '& fieldset': {
+                  borderColor: 'rgba(245,197,24,0.3)',
+                },
+                '&:hover fieldset': {
+                  borderColor: GOLD,
+                },
+              },
+            }}
+          />
+
           {LINKS.map((link) => (
             <Button
               key={link.label}
